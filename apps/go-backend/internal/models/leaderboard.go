@@ -7,7 +7,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
 
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/redisstore"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/redisstore"
 )
 
 // LeaderboardEntry is the response shape for GET /leaderboard — kept here

@@ -7,8 +7,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/auth"
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/models"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/auth"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/models"
 )
 
 type AuditorsController struct {

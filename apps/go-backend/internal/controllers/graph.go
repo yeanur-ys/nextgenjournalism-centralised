@@ -7,8 +7,8 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/neo4j/neo4j-go-driver/v5/neo4j"
 
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/models"
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/views"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/models"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/views"
 )
 
 type GraphController struct {

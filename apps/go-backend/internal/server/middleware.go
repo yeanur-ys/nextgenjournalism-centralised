@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/auth"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/auth"
 )
 
 // Authenticate parses the bearer token (if present) and attaches the claims to

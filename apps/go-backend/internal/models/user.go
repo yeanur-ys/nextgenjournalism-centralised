@@ -113,7 +113,7 @@ func validateNewUser(in NewUserInput) error {
 }
 
 // CreateUser implements FR-1/FR-2 self-registration. Admin accounts are
-// intentionally excluded — see README step 2 for provisioning those
+// intentionally excluded — see docs/SEED_DATA.md for the demo admin account
 // directly, since self-serve admin signup would defeat the point of having a
 // trusted compliance role at all. Auditors are created with
 // credential_verified = false (NFR-6): they can sign in immediately but

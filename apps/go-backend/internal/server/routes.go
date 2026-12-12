@@ -7,8 +7,8 @@ import (
 	"github.com/neo4j/neo4j-go-driver/v5/neo4j"
 	"github.com/redis/go-redis/v9"
 
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/auth"
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/controllers"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/auth"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/controllers"
 )
 
 type Deps struct {

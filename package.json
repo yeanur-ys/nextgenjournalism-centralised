@@ -1,5 +1,5 @@
 {
-  "name": "nextGENjournalism",
+  "name": "nextgenjournalism-centralised",
   "private": true,
   "scripts": {
     "build": "turbo run build",
@@ -10,7 +10,9 @@
     "infra:up": "docker compose -f infra/docker-compose.yml up -d",
     "infra:down": "docker compose -f infra/docker-compose.yml down",
     "infra:logs": "docker compose -f infra/docker-compose.yml logs -f",
-    "debezium:register": "curl -i -X POST -H \"Accept:application/json\" -H \"Content-Type:application/json\" http://localhost:8083/connectors/ -d @infra/debezium/register-postgres.json"
+    "debezium:register": "curl -i -X POST -H \"Accept:application/json\" -H \"Content-Type:application/json\" http://localhost:8083/connectors/ -d @infra/debezium/register-postgres.json",
+    "db:seed": "docker compose -f infra/docker-compose.yml exec -T postgres psql -v ON_ERROR_STOP=1 -U ngj -d nextgenjournalism < packages/database/postgres/seed.sql",
+    "db:seed:large": "docker compose -f infra/docker-compose.yml exec -T postgres psql -v ON_ERROR_STOP=1 -U ngj -d nextgenjournalism < packages/database/postgres/seed_large.sql"
   },
   "devDependencies": {
     "prettier": "^3.7.4",
@@ -19,6 +21,6 @@
   },
   "packageManager": "pnpm@9.0.0",
   "engines": {
-    "node": ">=18"
+    "node": ">=20.9"
   }
 }

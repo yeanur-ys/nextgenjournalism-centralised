@@ -9,7 +9,7 @@ import (
 	"github.com/neo4j/neo4j-go-driver/v5/neo4j"
 	kafkago "github.com/segmentio/kafka-go"
 
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/models"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/models"
 )
 
 // debeziumEnvelope mirrors the subset of Debezium's Postgres connector payload

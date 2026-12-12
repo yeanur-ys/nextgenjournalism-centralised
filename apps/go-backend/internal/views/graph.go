@@ -1,6 +1,6 @@
 package views
 
-import "github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/models"
+import "github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/models"
 
 // GraphView is the JSON response envelope for both the single-journalist and
 // platform-wide graph endpoints — a thin wrapper around models.GraphResult,

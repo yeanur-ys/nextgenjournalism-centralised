@@ -6,13 +6,13 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/auth"
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/config"
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/db"
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/kafka"
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/models"
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/redisstore"
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/server"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/auth"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/config"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/db"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/kafka"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/models"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/redisstore"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/server"
 )
 
 func main() {

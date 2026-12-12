@@ -1,4 +1,8 @@
-# Seed Data
+# Demo data
+
+Every demo account uses the password `password123`. These are for local development only.
+
+## Small dataset
 
 Two files populate enough realistic data to actually see the graph features
 (cluster legend, era legend, corruption-factor coloring, the pulsing
@@ -14,28 +18,19 @@ under-dispute state) without publishing everything by hand first.
   exists purely so you can see the graph without also standing up the whole
   pipeline just to try it.
 
-## Load it
+### Load it
 
 ```bash
-# Postgres
-docker exec -i ngj-postgres psql -U ngj -d nextgenjournalism < packages/database/postgres/seed.sql
-
-# Neo4j (adjust host/port/credentials if you changed them)
-docker exec -i ngj-neo4j cypher-shell -u neo4j -p ngj_dev_password < packages/database/neo4j/seed.cypher
+pnpm db:seed
+docker compose -f infra/docker-compose.yml exec -T neo4j cypher-shell -u neo4j -p ngj_dev_password < packages/database/neo4j/seed.cypher
 ```
+
+If the Debezium connector is registered, skip the second command: the pipeline fills Neo4j for you.
 
 Both are safe to re-run — articles/claims are upserted by fixed ID and the
 Postgres side skips rows that already exist.
 
-> **Note on the Neo4j seed**: this sandbox couldn't install Neo4j to actually
-> run it (no route to Neo4j's own package repo from here), so
-> `seed.cypher` is checked by hand against the same `MERGE`/`SET` patterns
-> already used in `packages/database/neo4j/queries.ts` and
-> `internal/kafka/consumer.go`, not verified by executing it. If anything in
-> it errors when you run it for real, let me know exactly what Neo4j says
-> and I'll fix it properly rather than guessing again.
-
-## What you'll see
+### What you'll see
 
 Sign in as `journalist1@example.com` / `password123` (Amara Osei) and open
 her public profile graph:
@@ -65,3 +60,16 @@ firsthand: she can sign in immediately but can't vote until approved.
 Two claims are seeded `pending` with no votes yet — sign in as a verified
 auditor and check `/auditor/dashboard` to actually cast votes and watch
 cross-tag consensus resolve one live.
+
+## Large dataset
+
+Community detection, semantic zoom and the leaderboard need hundreds of articles to be interesting. Register the Debezium connector first, so that the rows stream into Neo4j:
+
+```bash
+pnpm debezium:register
+pnpm db:seed:large
+```
+
+It creates 14 journalists, 16 auditors (3 awaiting approval), 900 articles in lineage chains across 12 categories, about 2,250 claims and 1,500 votes, plus active appeals and retractions. The accounts are `journalist1@demo.nextgenjournalism.test`, `auditor1@demo.nextgenjournalism.test`, … and `admin@demo.nextgenjournalism.test`.
+
+The data is deterministic and safe to reload: only rows belonging to those demo accounts are replaced.

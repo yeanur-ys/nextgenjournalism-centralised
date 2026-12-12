@@ -9,9 +9,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
 
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/auth"
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/models"
-	"github.com/yeanur-ys/nextGENjournalism/apps/go-backend/internal/views"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/auth"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/models"
+	"github.com/yeanur-ys/nextgenjournalism-centralised/apps/go-backend/internal/views"
 )
 
 type AuthController struct {
